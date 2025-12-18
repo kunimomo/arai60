@@ -34,7 +34,6 @@ https://github.com/5103246/LeetCode_Arai60/pull/35/files
 https://github.com/ryosuketc/leetcode_grind75/pull/4/files
 - min_priceという変数名を参考にする
 
-### STEP1のコードを修正
 ```cpp
 class Solution {
 public:
@@ -54,3 +53,53 @@ public:
 
 ## STEP3
 - 三回連続でアクセプト
+
+## STEP4
+### STEP1のコードをベースに修正
+- intの最大値を扱うために std::numeric_limits::max() を使用する
+- 最初のif文に continue; を追加
+- profit という変数を追加
+
+```cpp
+class Solution {
+public:
+    int maxProfit(vector<int>& prices) {
+        int min_price = std::numeric_limits<int>::max();
+        int max_profit = 0;
+
+        for (int price : prices) {
+            if (price < min_price) {
+                min_price = price;
+                continue;
+            }
+
+            int profit = price - min_price;
+            if (max_profit < profit) {
+                max_profit = profit;
+            }
+        }
+
+        return max_profit;
+    }
+};
+```
+
+### STEP2のコードをベースに修正
+- for文の中での処理順を変更
+
+```cpp
+class Solution {
+public:
+    int maxProfit(vector<int>& prices) {
+        int min_price = std::numeric_limits<int>::max();
+        int max_profit = 0;
+
+        for (int price : prices) {
+            min_price = std::min(min_price, price);
+            max_profit = std::max(max_profit, price - min_price);
+        }
+
+        return max_profit;
+    }
+};
+```

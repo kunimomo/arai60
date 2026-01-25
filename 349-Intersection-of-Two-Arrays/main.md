@@ -2,7 +2,7 @@
 - 2つの整数配列が与えられ、それらの共通部分を表す配列を返す問題。結果に含まれる各要素は一意とし、順序は任意で良い。
 - 問題文の条件から`unordered_set`を使うこととした。
 - 下記の時間計算量となる解法しか思いつかなかった。
-- 時間計算量：O(nums1 * nums2)
+- 時間計算量：O(nums1.size() * nums2.size())
 - 空間計算量：O(min(nums1.size(), nums2.size()))
 
 ```cpp
@@ -46,7 +46,7 @@ public:
 https://github.com/hemispherium/LeetCode_Arai60/pull/13
 - 先に片方の配列を一意にしてからもう片方の配列を走査する方法
 - count()の戻り値が0以外の時、条件式として`true`と評価される
-- 時間計算量：O(N+M)
+- 時間計算量：O(nums1.size() + nums2.size())
 - 空間計算量：O(nums1.size() + intersection.size())
 
 ```cpp

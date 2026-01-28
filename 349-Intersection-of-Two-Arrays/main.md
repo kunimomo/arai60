@@ -69,3 +69,25 @@ public:
 
 ## STEP3
 - STEP2の先に片方の配列を一意にする方法で3回連続でアクセプト
+
+## STEP4
+- STEP2のコードだと一度`unordered_set`に中間結果を保持して、最後に`vector`へコピーする形となる
+- 最初から`vector`で結果を保持する形にすればより効率的になる
+
+```cpp
+class Solution {
+public:
+    vector<int> intersection(vector<int>& nums1, vector<int>& nums2) {
+        unordered_set<int> set1(nums1.begin(), nums1.end());
+        vector<int> intersection;
+
+        for (int num2 : nums2) {
+            if (set1.erase(num2)) {
+                intersection.push_back(num2);
+            }
+        }
+
+        return intersection;
+    }
+};
+```

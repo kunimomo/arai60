@@ -45,18 +45,16 @@ public:
             {'{', '}'},
             {'[', ']'}
         };
-
+        
         for (char c : s) {
             if (bracket_pair.contains(c)) {
                 open_bracket.push(c);
                 continue;
             }
-
             if (open_bracket.empty() || 
                 bracket_pair.at(open_bracket.top()) != c) {
                 return false;
             }
-
             open_bracket.pop();
         }
         return open_bracket.empty();
